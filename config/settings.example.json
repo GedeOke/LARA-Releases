@@ -1,0 +1,15 @@
+{
+  "LoginUrl": "https://eats.example.com/Login",
+  "Email": "admin@example.com",
+  "Password": "ISI_PASSWORD_EATS",
+  "CaptureFolder": "C:\\LARA\\Output",
+  "SpecialLateTime": "09:06",
+  "RegularLateTime": "08:06",
+  "StoreInitials": "",
+  "ExcludeHeadOffice": true,
+  "StoreLateTimeRules": [],
+  "MasterSheetWebAppUrl": "https://script.google.com/macros/s/ISI_DEPLOYMENT_ID/exec",
+  "MasterSheetToken": "ISI_SECRET_TOKEN_APPS_SCRIPT",
+  "ThemeMode": "SageMist",
+  "SidebarCollapsed": false
+}
