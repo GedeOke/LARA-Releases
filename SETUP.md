@@ -16,7 +16,7 @@ Tidak diperlukan browser tambahan, ChromeDriver, maupun Selenium.
 
 ## 2. Instalasi Pertama Kali
 
-1. Unduh file `LARA-v2.3.1-win-x64.zip` dari halaman [Releases](https://github.com/GedeOke/LARA-Releases/releases/latest).
+1. Unduh file `LARA-v2.4.0-win-x64.zip` dari halaman [Releases](https://github.com/GedeOke/LARA-Releases/releases/latest).
 2. Klik kanan file `.zip` -> pilih **Extract All...** -> arahkan ke folder permanen, misalnya `D:\LARA\` (hindari menjalankan langsung dari dalam file `.zip` atau folder sementara `Temp`).
 3. Jalankan `LARA.exe`.
    - Jika muncul peringatan **Windows protected your PC (SmartScreen)** pada kali pertama dijalankan, klik **More info** -> **Run anyway**.
@@ -53,7 +53,12 @@ D:\LARA\
 
 ## 4. Cara Upgrade ke Versi Baru
 
-Agar pengaturan, daftar alias, dan arsip `Database Payroll` tidak hilang saat memperbarui versi:
+### Cara Otomatis (Mulai `v2.4.0`)
+
+1. Saat ada rilis baru di `GedeOke/LARA-Releases`, LARA menampilkan banner notifikasi di bagian atas aplikasi (atau klik **Cek Update** di menu **Pengaturan**).
+2. Klik **Update Sekarang**. LARA akan mengunduh paket terbaru, memverifikasi SHA-256, memperbarui file binary di folder instalasi saat ini **tanpa mengubah `config\`, `backups\`, dan `logs\`**, lalu restart otomatis.
+
+### Cara Manual
 
 1. Tutup aplikasi `LARA.exe` yang sedang berjalan.
 2. Cadangkan folder `config\` dan `backups\` terlebih dahulu.
