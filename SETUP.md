@@ -39,7 +39,7 @@ Setelah digunakan, folder instalasi LARA akan memuat:
 ```text
 D:\LARA\
 ├── LARA.exe                      # Aplikasi utama
-├── EatsAttendanceChecker.Core.dll
+├── LARA.Core.dll                 # Pustaka logika inti LARA
 ├── *.dll                         # Pustaka pendukung (.NET & OpenXML)
 ├── config\                       # Pengaturan, alias karyawan/toko, & Database Payroll (JANGAN DIHAPUS)
 │   ├── settings.json
