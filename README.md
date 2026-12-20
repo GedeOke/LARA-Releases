@@ -5,7 +5,7 @@
 # LARA - Layanan Automasi Rekap Absensi
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%20(.NET%204.8)-1D5B4E?style=flat-square)](https://github.com/GedeOke/LARA-Releases/releases)
-[![Release](https://img.shields.io/badge/Release-v2.4.0-8A6318?style=flat-square)](https://github.com/GedeOke/LARA-Releases/releases/tag/v2.4.0)
+[![Release](https://img.shields.io/badge/Release-v2.4.1-8A6318?style=flat-square)](https://github.com/GedeOke/LARA-Releases/releases/tag/v2.4.1)
 
 **LARA** (*Layanan Automasi Rekap Absensi*, `LARA.exe`) adalah aplikasi desktop Windows untuk membantu tim operasional dan HR melakukan rekap absensi EATS ke workbook payroll Excel, memproses form lupa/kendala absen dari Google Spreadsheet, menjalankan mutasi outlet karyawan, memantau masa kontrak, serta menyinkronkan Master Data Karyawan secara langsung lewat HTTP API native tanpa browser.
 
@@ -20,7 +20,7 @@
 - **Mutasi Karyawan & Sync Outlet**: Validasi file Excel mutasi terhadap katalog live EATS, edit baris bermasalah langsung di tabel lewat dropdown searchable, jalankan perpindahan lokasi dan departemen ke EATS, lalu sinkronkan `Outlet (terkini)` ke Master Spreadsheet.
 - **Edit Karyawan Massal**: Perbarui batas `AllowedReqAtt` (Sisa Pengajuan Kehadiran) per karyawan dengan backup lokal otomatis sebelum eksekusi dan dukungan rollback.
 - **Data & Aturan Karyawan**: Kelola `Alias Nama` dan `Alias Toko`, telusuri `Data Live EATS` secara server-side, serta arsipkan multi-periode workbook payroll di `Database Payroll` untuk sinkronisasi `Jabatan` dan `Salary (Rp)` periode terbaru per NIK ke Google Spreadsheet.
-- **Report Habis Kontrak**: Pantau karyawan aktif yang kontraknya sudah lewat atau akan habis dalam rentang hari pilihan, lengkap dengan gaji terbaru, rekap absensi 3 bulan terakhir, status SP, dan ekspor ke Excel 2 sheet.
+- **Report Habis Kontrak**: Pantau karyawan aktif yang kontraknya sudah lewat atau akan habis dengan filter **`<= N hari`** maupun **`Rentang Tanggal`** (`Dari` s.d. `Sampai`), lengkap dengan gaji terbaru, rekap absensi 3 bulan terakhir, status SP, dan ekspor hasil filter ke Excel 2 sheet.
 - **Auto-Update 1-Klik**: Cek pembaruan otomatis di background saat startup (serta tombol manual **Cek Update** di Pengaturan), tampilkan banner notifikasi, verifikasi SHA-256, dan perbarui binary otomatis di folder LARA tanpa mengubah `config\`, `backups\`, maupun `logs\`.
 - **Antarmuka Ringan & Dua Tema**: Sidebar collapsible, pagination 50 baris per halaman di seluruh tabel data, serta perpindahan cepat antara tema terang (**Sage Mist**) dan tema gelap (**Forest Dusk**).
 
@@ -28,7 +28,7 @@
 
 ## Quick Start
 
-1. Unduh paket rilis terbaru `LARA-v2.4.0-win-x64.zip` dari halaman [Releases](https://github.com/GedeOke/LARA-Releases/releases/latest).
+1. Unduh paket rilis terbaru `LARA-v2.4.1-win-x64.zip` dari halaman [Releases](https://github.com/GedeOke/LARA-Releases/releases/latest).
 2. Ekstrak ke folder khusus (misalnya `D:\LARA\`).
 3. Jalankan `LARA.exe`, buka menu **Pengaturan**, lalu isi kredensial akun EATS, URL Web App + Secret Token Google Apps Script, dan folder output. Klik **Simpan Pengaturan** serta uji koneksi lewat tombol **Tes Koneksi EATS** dan **Tes Koneksi Sheet**.
 4. Jika ingin mengisi konfigurasi lewat file JSON sebelum membuka aplikasi, salin [config/settings.example.json](config/settings.example.json) ke `config\settings.json` di dalam folder instalasi LARA.
@@ -37,8 +37,9 @@ Panduan instalasi lengkap, cara upgrade versi tanpa kehilangan konfigurasi, dan 
 
 ---
 
-## Catatan Rilis Terbaru (`v2.4.0`)
+## Catatan Rilis Terbaru (`v2.4.1`)
 
-- **Auto-Updater Terintegrasi**: LARA memeriksa rilis terbaru di `GedeOke/LARA-Releases` secara senyap saat aplikasi dibuka dan menyediakan tombol **Cek Update** di menu **Pengaturan**.
-- **Update 1-Klik Aman**: Klik **Update Sekarang** pada banner notifikasi untuk mengunduh paket `.zip` dengan progress bar, memverifikasi SHA-256, menukar file binary di direktori LARA (dengan rollback otomatis jika gagal dan tanpa menyentuh `config\`, `backups\`, `logs\`), lalu membuka ulang LARA otomatis.
-- **Semua penyempurnaan v2.3.1 tetap termasuk**: Rebrand `LARA.exe` & `LARA.Core.dll`, tema **Sage Mist** & **Forest Dusk** (WCAG AA >= 4.5:1), pagination 50 baris, cache `Database Payroll`, async I/O, filter exclude Area Coordinator, dan koneksi IPv4 prioritas.
+- **Optimasi Performa Payroll & Laptop RAM 4 GB**: Pre-index aturan alias/toko `O(1)` (`CompiledEmployeeRules`), bucket `(Tanggal, HurufAwal)`, dan banded `EditDistance` memangkas waktu CPU `Verifikasi` + `Isi Payroll` 3 hari dari >2 menit menjadi ~2 detik (GC turun 99,2%).
+- **Logging Async & Tarik API 4x Paralel**: NLog memakai `AsyncTargetWrapper` + `KeepFileOpen` agar UI thread tidak terblokir disk, penarikan `GetAttendance` EATS berjalan 4x paralel aman (~3,2x lebih cepat), reuse `GetCompanyLookup`, dan `FaceAttendance` hanya menyapu tanggal yang jam masuknya kosong.
+- **Filter Waktu Report Kontrak**: Tambah pilihan **`Rentang Tanggal`** (`Dari` s.d. `Sampai`) di samping mode **`<= N hari`**, lengkap dengan ringkasan dan Export Excel yang otomatis mengikuti filter aktif.
+- **Auto-Updater 1-Klik (`v2.4.0+`)**: Pengguna `v2.4.0` cukup klik **Update Sekarang** pada banner notifikasi untuk naik ke `v2.4.1` otomatis tanpa mengubah `config\`, `backups\`, maupun `logs\`.

@@ -16,7 +16,7 @@ Tidak diperlukan browser tambahan, ChromeDriver, maupun Selenium.
 
 ## 2. Instalasi Pertama Kali
 
-1. Unduh file `LARA-v2.4.0-win-x64.zip` dari halaman [Releases](https://github.com/GedeOke/LARA-Releases/releases/latest).
+1. Unduh file `LARA-v2.4.1-win-x64.zip` dari halaman [Releases](https://github.com/GedeOke/LARA-Releases/releases/latest).
 2. Klik kanan file `.zip` -> pilih **Extract All...** -> arahkan ke folder permanen, misalnya `D:\LARA\` (hindari menjalankan langsung dari dalam file `.zip` atau folder sementara `Temp`).
 3. Jalankan `LARA.exe`.
    - Jika muncul peringatan **Windows protected your PC (SmartScreen)** pada kali pertama dijalankan, klik **More info** -> **Run anyway**.
